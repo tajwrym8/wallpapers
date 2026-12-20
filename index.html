@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>خلفيات</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, sans-serif; background: #111; color: #fff; text-align: center; }
+  header { padding: 20px; background: #1b1b1b; }
+  header h1 { font-size: 26px; }
+  header p { color: #aaa; margin-top: 6px; font-size: 14px; }
+  .tabs { display: flex; justify-content: center; gap: 10px; padding: 14px; }
+  .tabs button { background: #2a2a2a; color: #fff; border: none; padding: 10px 18px; border-radius: 20px; font-size: 15px; cursor: pointer; }
+  .tabs button.active { background: #e63946; }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 10px; }
+  .card { background: #1b1b1b; border-radius: 12px; overflow: hidden; }
+  .card img { width: 100%; height: 220px; object-fit: cover; display: block; }
+  .card a { display: block; padding: 10px; background: #e63946; color: #fff; text-decoration: none; font-size: 14px; }
+  .empty { padding: 40px 20px; color: #888; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>خلفيات</h1>
+  <p>خلفيات للاعبين وليبيا</p>
+</header>
+
+<div class="tabs">
+  <button class="active" onclick="show('all', this)">الكل</button>
+  <button onclick="show('games', this)">ألعاب</button>
+  <button onclick="show('libya', this)">ليبيا</button>
+</div>
+
+<div class="grid" id="grid"></div>
+
+<script>
+  // To add a wallpaper: upload the image to this repository, then add a line below.
+  // Example: { file: "omar.png", cat: "libya" },
+  var wallpapers = [
+    // { file: "omar.png", cat: "libya" },
+    // { file: "soldier.png", cat: "games" },
+  ];
+
+  function show(cat, btn) {
+    var buttons = document.querySelectorAll('.tabs button');
+    for (var i = 0; i < buttons.length; i++) buttons[i].classList.remove('active');
+    btn.classList.add('active');
+    var grid = document.getElementById('grid');
+    grid.innerHTML = '';
+    var count = 0;
+    wallpapers.forEach(function (w) {
+      if (cat === 'all' || w.cat === cat) {
+        count++;
+        var card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = '<img src="' + w.file + '"><a href="' + w.file + '" download>تحميل</a>';
+        grid.appendChild(card);
+      }
+    });
+    if (count === 0) {
+      grid.innerHTML = '<div class="empty">لا توجد خلفيات بعد</div>';
+    }
+  }
+
+  show('all', document.querySelector('.tabs button'));
+</script>
+
+</body>
+</html>
